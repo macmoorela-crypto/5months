@@ -25,9 +25,23 @@
 
   .heart-link{ text-decoration:none; color:var(--plum); display:flex; flex-direction:column; align-items:center; gap:14px; }
   .heart-shape{
-    font-size:5rem; line-height:1; color:var(--rose-deep);
+    position:relative;
+    width:70px;
+    height:62px;
     transition: transform 0.25s ease;
   }
+  .heart-shape::before,
+  .heart-shape::after{
+    content:"";
+    position:absolute;
+    top:0;
+    width:53%;
+    height:80%;
+    background:var(--rose-deep);
+    border-radius:50px 50px 0 0;
+  }
+  .heart-shape::before{ left:50%; transform-origin:0 100%; transform:rotate(-45deg); }
+  .heart-shape::after{ left:0; transform-origin:100% 100%; transform:rotate(45deg); }
   .heart-link:hover .heart-shape{ transform: scale(1.12); }
   .heart-label{ font-size:1.15rem; font-weight:500; }
 
@@ -40,7 +54,7 @@
 
   @media (max-width:520px){
     .hearts{ gap:34px; }
-    .heart-shape{ font-size:3.6rem; }
+    .heart-shape{ width:50px; height:44px; }
   }
 </style>
 </head>
@@ -51,15 +65,15 @@
 
 <div class="hearts">
   <a href="page4-songs.html" class="heart-link">
-    <span class="heart-shape">♥</span>
+    <span class="heart-shape"></span>
     <span class="heart-label">Songs</span>
   </a>
   <a href="page4-reasons.html" class="heart-link">
-    <span class="heart-shape">♥</span>
+    <span class="heart-shape"></span>
     <span class="heart-label">100 Reasons</span>
   </a>
   <a href="page4-quiz.html" class="heart-link">
-    <span class="heart-shape">♥</span>
+    <span class="heart-shape"></span>
     <span class="heart-label">Quiz</span>
   </a>
 </div>

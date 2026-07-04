@@ -225,8 +225,15 @@
   .next-page-btn:hover{ background: var(--rose-deep); color: white; }
 
   @media (max-width: 480px){
-    .book{ width: 44px; padding-top: 14px; }
-    .book-title{ font-size: 0.85rem; }
+    .books{
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      justify-content: flex-start;
+      padding-bottom: 8px;
+      -webkit-overflow-scrolling: touch;
+    }
+    .book{ width: 52px; padding-top: 14px; flex-shrink: 0; }
+    .book-title{ font-size: 0.78rem; }
     .book-1{ height: 170px; }
     .book-2{ height: 185px; }
     .book-3{ height: 160px; }
@@ -234,6 +241,7 @@
     .book-5{ height: 175px; }
     .book-6{ height: 190px; }
     .book-7{ height: 165px; }
+    .shelf-plank{ max-width: 100%; }
     .book-modal{ padding: 30px 22px; }
     .modal-photos img{ max-width: 100%; }
   }
