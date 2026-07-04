@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Our Story</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #ffdede;
+    --wood: #c99a6c;
+    --wood-edge: #b3854f;
+    --paper: #fffcfa;
+    --rose-deep: #e69a9a;
+    --plum: #6b4a35;
+  }
+
+  *{ box-sizing: border-box; }
+
+  html, body{
+    margin: 0;
+    min-height: 100%;
+    background: var(--bg);
+    font-family: 'Cormorant Garamond', serif;
+    color: var(--plum);
+  }
+
+  body{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 60px 20px 80px;
+  }
+
+  .page-title{
+    font-size: 2.4rem;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+    margin: 0 0 8px;
+  }
+  .page-subtitle{
+    font-size: 1.1rem;
+    font-style: italic;
+    opacity: 0.75;
+    margin: 0 0 50px;
+  }
+
+  .shelf-wrap{
+    width: 100%;
+    max-width: 900px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .books{
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    width: 100%;
+    padding: 0 10px;
+  }
+
+  .book{
+    position: relative;
+    width: 74px;
+    border: none;
+    border-top-left-radius: 6px;
+    border-top-right-radius: 6px;
+    cursor: pointer;
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    padding-top: 22px;
+    transition: transform 0.25s ease;
+  }
+  .book:hover{
+    transform: translateY(-10px);
+  }
+  .book:focus-visible{
+    outline: 2px solid var(--plum);
+    outline-offset: 3px;
+  }
+
+  .book-title{
+    writing-mode: vertical-rl;
+    transform: rotate(180deg);
+    font-size: 1.05rem;
+    font-weight: 500;
+    color: var(--plum);
+    letter-spacing: 0.03em;
+    white-space: nowrap;
+  }
+
+  .book-1{ height: 230px; background: #FFC9C9; }
+  .book-2{ height: 250px; background: #F7C6C7; }
+  .book-3{ height: 215px; background: #E69A9A; }
+  .book-4{ height: 265px; background: #D88F9A; }
+  .book-5{ height: 235px; background: #C77C86; }
+  .book-6{ height: 255px; background: #A96B7A; }
+  .book-7{ height: 220px; background: #E6C9C9; }
+  .book-6 .book-title, .book-4 .book-title{ color: #fff6f2; }
+
+  .shelf-plank{
+    width: 100%;
+    max-width: 860px;
+    height: 22px;
+    background: var(--wood);
+    border-radius: 3px;
+    margin-top: -2px;
+  }
+  .shelf-plank::after{
+    content: "";
+    display: block;
+    height: 6px;
+    background: var(--wood-edge);
+    border-radius: 3px;
+    margin-top: 4px;
+  }
+
+  .hint{
+    margin-top: 34px;
+    font-size: 1rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    opacity: 0.6;
+  }
+
+  /* ---- Modal ---- */
+  .backdrop-dim{
+    position: fixed;
+    inset: 0;
+    background: rgba(107, 74, 53, 0);
+    pointer-events: none;
+    transition: background 0.4s ease;
+    z-index: 10;
+  }
+  .backdrop-dim.on{
+    background: rgba(107, 74, 53, 0.18);
+    pointer-events: auto;
+  }
+
+  .book-modal{
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -48%) scale(0.96);
+    width: min(680px, 92vw);
+    max-height: 84vh;
+    overflow-y: auto;
+    background: var(--paper);
+    border-radius: 10px;
+    padding: 40px 44px;
+    z-index: 20;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.35s ease, transform 0.35s ease;
+  }
+  .book-modal.open{
+    opacity: 1;
+    pointer-events: auto;
+    transform: translate(-50%, -50%) scale(1);
+  }
+
+  .modal-close{
+    position: absolute;
+    top: 20px;
+    right: 24px;
+    background: transparent;
+    border: 1px solid var(--rose-deep);
+    color: var(--rose-deep);
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1rem;
+    padding: 6px 14px;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: background 0.3s ease, color 0.3s ease;
+  }
+  .modal-close:hover{ background: var(--rose-deep); color: white; }
+
+  .modal-title{
+    font-size: 1.9rem;
+    font-weight: 500;
+    margin: 0 0 20px;
+    padding-right: 90px;
+  }
+
+  .modal-photos{
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 22px;
+  }
+  .modal-photos img{
+    width: 100%;
+    max-width: 280px;
+    flex: 1 1 220px;
+    border-radius: 6px;
+    display: block;
+  }
+
+  .modal-note{
+    font-size: 1.15rem;
+    line-height: 1.65;
+    text-align: left;
+    white-space: pre-line;
+  }
+
+  .next-page-btn{
+    display: inline-block;
+    margin-top: 60px;
+    background: transparent;
+    border: 1px solid var(--rose-deep);
+    color: var(--rose-deep);
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1rem;
+    padding: 8px 20px;
+    border-radius: 999px;
+    text-decoration: none;
+    transition: background 0.3s ease, color 0.3s ease;
+  }
+  .next-page-btn:hover{ background: var(--rose-deep); color: white; }
+
+  @media (max-width: 480px){
+    .book{ width: 44px; padding-top: 14px; }
+    .book-title{ font-size: 0.85rem; }
+    .book-1{ height: 170px; }
+    .book-2{ height: 185px; }
+    .book-3{ height: 160px; }
+    .book-4{ height: 195px; }
+    .book-5{ height: 175px; }
+    .book-6{ height: 190px; }
+    .book-7{ height: 165px; }
+    .book-modal{ padding: 30px 22px; }
+    .modal-photos img{ max-width: 100%; }
+  }
+</style>
+</head>
+<body>
+
+<h1 class="page-title">Our Story, Shelved</h1>
+<p class="page-subtitle">pick a book</p>
+
+<div class="shelf-wrap">
+  <div class="books">
+    <button class="book book-1" data-book="1"><span class="book-title">Just Kids</span></button>
+    <button class="book book-2" data-book="2"><span class="book-title">Friends</span></button>
+    <button class="book book-3" data-book="3"><span class="book-title">The Beginning</span></button>
+    <button class="book book-4" data-book="4"><span class="book-title">Will you be my Girl?</span></button>
+    <button class="book book-5" data-book="5"><span class="book-title">Prom?</span></button>
+    <button class="book book-6" data-book="6"><span class="book-title">Eighteen</span></button>
+    <button class="book book-7" data-book="7"><span class="book-title">What's Next</span></button>
+  </div>
+  <div class="shelf-plank"></div>
+  <p class="hint">tap a spine to open it</p>
+</div>
+
+<a href="page3.html" class="next-page-btn">go to next page →</a>
+
+<div class="backdrop-dim" id="dim"></div>
+<div class="book-modal" id="modal">
+  <button class="modal-close" id="modalClose">✕ close</button>
+  <h2 class="modal-title" id="modalTitle"></h2>
+  <div class="modal-photos" id="modalPhotos"></div>
+  <p class="modal-note" id="modalNote"></p>
+</div>
+
+<script>
+  const books = {
+    1: {
+      title: "Just Kids",
+      photos: ["images/book1-justkids-1.jpg"],
+      note: "Before we even knew what the future would hold, we met in our Kindergarten class, where I was just as stupid as I am now and your personality was flipping your eyelids inside out. I love you so much and I am beyond grateful that we got to meet."
+    },
+    2: {
+      title: "Friends",
+      photos: ["images/book2-friends-1.jpg", "images/book2-friends-2.jpg"],
+      note: "Another chapter in our story started in Mrs. Gill's AP Lit class. We got sat close together and your stroke of genius (offering to help me on the SAT) brought us closer together. Getting to know you I didn't care at first if you liked me or not. Honestly I just wanted to be in your life one way or another. Every funny memory and late night talk made me feel like myself again."
+    },
+    3: {
+      title: "The Beginning",
+      photos: ["images/book3-beginning-1.jpg", "images/book3-beginning-2.jpg"],
+      note: "When you told me you liked me my heart deadass stopped. I was so happy I genuinely couldn't hold it back. Our facetime calls made me smile every damn day. I just wish your ass asked me to be your Girlfriend sooner (dummy)."
+    },
+    4: {
+      title: "Will you be my Girl?",
+      photos: ["images/book4-girlfriend-1.jpg", "images/book4-girlfriend-2.jpg"],
+      note: "Due to the persuasion of your wingmen (Mick, Kuba, and Eddie) you FINALLY asked me to be your Girlfriend. Yes (I ran and told my mom) I was so nonchalant. I still remember the first bouquet you got me. And Valentines was even better, that's when I realized a guy like you was someone I wanted to be with. Not just funny, smart or kind, but someone who truly cares."
+    },
+    5: {
+      title: "Prom?",
+      photos: ["images/book5-prom-1.jpg", "images/book5-prom-2.jpg"],
+      note: "\"10 things I love about you prom?\" Has to be the best prom-posal poster I have ever seen. The red roses, baby's breath and you made it all feel magical. I gotta say we looked so damn good in our blacked out fits. And the corsage was flawless (just like you.) I loved our chopped ass caricature and dancing all night in the mosh pit. I loved our dinner before and our hang with Riley and his girl. But, most of all I loved when you showed me again you were someone I could count on, when you skipped a party just because you knew I couldn't go."
+    },
+    6: {
+      title: "Eighteen",
+      photos: ["images/book6-eighteen-1.jpg", "images/book6-eighteen-2.jpg"],
+      note: "I can't have a summary of our relationship without mentioning my birthday in Santa Barbara. I remember me driving us around to the long ass taco line and that over priced ice cream shop. And my (amazing) parallel parking job I didn't need your or the tesla's help with. And feeling like home falling asleep in your arms, and how much I miss that feeling every day."
+    },
+    7: {
+      title: "What's Next",
+      photos: ["images/book7-whatsnext-1.jpg", "images/book7-whatsnext-2.jpg"],
+      note: "We graduated, I know we say that a lot. But we finished our 12 lower schooling years the exact same way we started them; together. Graduation was cool don't get me wrong, But, I'm more excited about what comes next. This summer so far has been the most eye opening experience of my life. Through my emotion and stability and you being mad or content; I genuinely think we have both helped each other grow as people. Anyway, whether you count the time we have been together as 13 years, 5 months, or somewhere in between, this is just the beginning. I hope to keep improving by your side and I want you to know how deeply I love you."
+    }
+  };
+
+  const modal = document.getElementById('modal');
+  const dim = document.getElementById('dim');
+  const modalTitle = document.getElementById('modalTitle');
+  const modalPhotos = document.getElementById('modalPhotos');
+  const modalNote = document.getElementById('modalNote');
+  const modalClose = document.getElementById('modalClose');
+
+  document.querySelectorAll('.book').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const data = books[btn.dataset.book];
+      modalTitle.textContent = data.title;
+      modalNote.textContent = data.note;
+      modalPhotos.innerHTML = data.photos.map(src => `<img src="${src}" alt="">`).join('');
+      modal.classList.add('open');
+      dim.classList.add('on');
+    });
+  });
+
+  function closeModal(){
+    modal.classList.remove('open');
+    dim.classList.remove('on');
+  }
+
+  modalClose.addEventListener('click', closeModal);
+  dim.addEventListener('click', closeModal);
+</script>
+
+</body>
+</html>

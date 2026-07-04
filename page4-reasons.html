@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Reasons</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #ffdede;
+    --card: #fffcfa;
+    --rose-deep: #e69a9a;
+    --plum: #6b4a35;
+  }
+  *{ box-sizing:border-box; }
+  html, body{ margin:0; min-height:100%; background:var(--bg); font-family:'Cormorant Garamond', serif; color:var(--plum); }
+  body{ display:flex; flex-direction:column; align-items:center; padding:60px 20px 90px; }
+
+  .page-title{ font-size:2.2rem; font-weight:500; margin:0 0 8px; text-align:center; }
+  .page-subtitle{ font-size:1.1rem; font-style:italic; opacity:0.75; margin:0 0 44px; text-align:center; }
+
+  .grid{
+    display:grid;
+    grid-template-columns: repeat(auto-fill, minmax(84px, 1fr));
+    gap:12px;
+    width:100%;
+    max-width:900px;
+  }
+
+  .tile{
+    background:var(--card);
+    border:none;
+    border-radius:8px;
+    aspect-ratio:1;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    cursor:pointer;
+    font-family:'Cormorant Garamond', serif;
+    font-size:1.4rem;
+    font-weight:500;
+    color:var(--rose-deep);
+    padding:8px;
+    text-align:center;
+    transition: transform 0.15s ease;
+  }
+  .tile:hover{ transform: translateY(-3px); }
+  .tile.revealed{
+    font-size:0.82rem;
+    font-weight:400;
+    color:var(--plum);
+    line-height:1.25;
+    cursor:default;
+  }
+  .tile.revealed:hover{ transform:none; }
+
+  .back-btn{
+    display:inline-block; margin-top:56px; background:transparent; border:1px solid var(--rose-deep);
+    color:var(--rose-deep); font-family:'Cormorant Garamond', serif; font-size:1rem; padding:8px 20px;
+    border-radius:999px; text-decoration:none; transition:background 0.3s ease, color 0.3s ease;
+  }
+  .back-btn:hover{ background:var(--rose-deep); color:white; }
+</style>
+</head>
+<body>
+
+<h1 class="page-title">100 Reasons</h1>
+<p class="page-subtitle">tap a number</p>
+
+<div class="grid" id="grid"></div>
+
+<a href="page4.html" class="back-btn">← back</a>
+
+<script>
+  const reasons = [
+    "your smile", "your eyes", "you laugh", "the crinkle your eyes make when you're happy",
+    "the way you love me", "the way you joke", "the rage bait you give", "the way you hold me",
+    "the way you smell", "the way you look at me", "your eyelashes", "your nose (crooked and all)",
+    "your lips", "your freckles", "your lip freckle", "your hair", "your neck", "your biceps",
+    "your triceps", "your traps", "your delts", "your abs (all 6)", "your chest", "your ass",
+    "your thighs", "your calves", "your fingers", "your nails", "your skin", "your kind words",
+    "the way you think",
+    "the way you say my name", "the way you sound when you sing", "the way you walk", "the way you run",
+    "how dedicated you are", "your soccer skills", "the way you fix my posture",
+    "the way you hold me accountable", "the way you always make me smile",
+    "the way you can cheer me up in a second", "the way you take care of me",
+    "the way you pay for my food", "the way you treat my problems like your own",
+    "the way you do anything to make me happy", "the flowers you get me",
+    "the way you include me with your friends", "the way your hands feel", "the veins in your arm",
+    "your d**k", "the way you make my legs not function", "your clothes", "your style",
+    "your fashion sense", "your honesty", "your loyalty", "your trust in me",
+    "your kindness to others", "the reassurance you give me",
+    "your music taste", "your genuineness", "the way I can name 100 more reasons", "your clear skin",
+    "the way you are down for everything", "the way you giggle at my middle name", "your name",
+    "the way you worry about me", "the way you put me first", "the way you text me",
+    "the way you FaceTime me", "the way you are willing to try new things", "the way you do your best",
+    "the way you can adapt to new things", "you in the gym", "you working out", "your mirror pics",
+    "the way you react to my mirror pics", "the way you put up with my BS", "the way you love my sister",
+    "the way you were with Meta", "you playing catch with Phoebe", "the way you talked to Emi",
+    "when you speak Japanese", "when you bring me everywhere", "when you call me pretty",
+    "when you are my dream man",
+    "your racist jokes", "the way you ran with my dad", "the way you talk to my mom",
+    "the jewelry you got me", "the way you reacted to the bracelet I got you",
+    "the raspberry stuffy you got me", "our trip to Little Tokyo",
+    "the way you get boba with me when I want it really bad", "the way you feel holding me",
+    "the way you fell asleep with me", "your face when you think no one is watching",
+    "the way you are about me more than I do", "the way you smell with cologne"
+  ];
+
+  const grid = document.getElementById('grid');
+
+  reasons.forEach((reason, i) => {
+    const tile = document.createElement('button');
+    tile.className = 'tile';
+    tile.textContent = i + 1;
+    tile.addEventListener('click', () => {
+      if (tile.classList.contains('revealed')) {
+        tile.classList.remove('revealed');
+        tile.textContent = i + 1;
+      } else {
+        tile.classList.add('revealed');
+        tile.textContent = reason;
+      }
+    });
+    grid.appendChild(tile);
+  });
+</script>
+
+</body>
+</html>

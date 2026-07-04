@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Us, So Far</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #ffdede;
+    --paper: #fffcfa;
+    --rose-deep: #e69a9a;
+    --plum: #6b4a35;
+  }
+
+  *{ box-sizing: border-box; }
+
+  html, body{
+    margin: 0;
+    min-height: 100%;
+    background: var(--bg);
+    font-family: 'Cormorant Garamond', serif;
+    color: var(--plum);
+  }
+
+  body{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    padding: 40px 20px;
+    text-align: center;
+  }
+
+  .eyebrow{
+    font-size: 1.05rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    opacity: 0.7;
+    margin: 0 0 10px;
+  }
+
+  .page-title{
+    font-size: 2.2rem;
+    font-weight: 500;
+    margin: 0 0 44px;
+  }
+
+  .clock{
+    background: var(--paper);
+    border-radius: 12px;
+    padding: 44px 36px;
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 18px 22px;
+    max-width: 720px;
+    width: 100%;
+  }
+
+  .unit{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .unit-value{
+    font-size: 2.6rem;
+    font-weight: 500;
+    line-height: 1;
+    color: var(--rose-deep);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .unit-label{
+    margin-top: 8px;
+    font-size: 0.9rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    opacity: 0.7;
+  }
+
+  .since{
+    margin-top: 30px;
+    font-size: 1.1rem;
+    font-style: italic;
+    opacity: 0.75;
+  }
+
+  .back-btn{
+    display: inline-block;
+    background: transparent;
+    border: 1px solid var(--rose-deep);
+    color: var(--rose-deep);
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1rem;
+    padding: 8px 20px;
+    border-radius: 999px;
+    text-decoration: none;
+    transition: background 0.3s ease, color 0.3s ease;
+  }
+  .back-btn:hover{ background: var(--rose-deep); color: white; }
+
+  .btn-row{
+    display: flex;
+    gap: 16px;
+    margin-top: 46px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .next-btn{
+    display: inline-block;
+    background: transparent;
+    border: 1px solid var(--rose-deep);
+    color: var(--rose-deep);
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1rem;
+    padding: 8px 20px;
+    border-radius: 999px;
+    text-decoration: none;
+    transition: background 0.3s ease, color 0.3s ease;
+  }
+  .next-btn:hover{ background: var(--rose-deep); color: white; }
+
+  @media (max-width: 640px){
+    .clock{
+      grid-template-columns: repeat(3, 1fr);
+    }
+    .unit-value{ font-size: 2.1rem; }
+    .page-title{ font-size: 1.8rem; }
+  }
+</style>
+</head>
+<body>
+
+<p class="eyebrow">since February 6, 2026</p>
+<h1 class="page-title">this is how long you've had my heart</h1>
+
+<div class="clock">
+  <div class="unit"><div class="unit-value" id="years">0</div><div class="unit-label">Years</div></div>
+  <div class="unit"><div class="unit-value" id="months">0</div><div class="unit-label">Months</div></div>
+  <div class="unit"><div class="unit-value" id="days">0</div><div class="unit-label">Days</div></div>
+  <div class="unit"><div class="unit-value" id="hours">0</div><div class="unit-label">Hours</div></div>
+  <div class="unit"><div class="unit-value" id="minutes">0</div><div class="unit-label">Minutes</div></div>
+</div>
+
+<p class="since" id="secondsLine">and counting...</p>
+
+<div class="btn-row">
+  <a href="page2.html" class="back-btn">← back to our story</a>
+  <a href="page4.html" class="next-btn">go to next page →</a>
+</div>
+
+<script>
+  const startDate = new Date(2026, 1, 6, 0, 0, 0); // Feb 6, 2026, midnight (local time)
+
+  function update(){
+    const now = new Date();
+    let years = now.getFullYear() - startDate.getFullYear();
+    let months = now.getMonth() - startDate.getMonth();
+    let days = now.getDate() - startDate.getDate();
+    let hours = now.getHours() - startDate.getHours();
+    let minutes = now.getMinutes() - startDate.getMinutes();
+    let seconds = now.getSeconds() - startDate.getSeconds();
+
+    if (seconds < 0) { seconds += 60; minutes--; }
+    if (minutes < 0) { minutes += 60; hours--; }
+    if (hours < 0) { hours += 24; days--; }
+    if (days < 0) {
+      const prevMonth = new Date(now.getFullYear(), now.getMonth(), 0);
+      days += prevMonth.getDate();
+      months--;
+    }
+    if (months < 0) { months += 12; years--; }
+
+    document.getElementById('years').textContent = years;
+    document.getElementById('months').textContent = months;
+    document.getElementById('days').textContent = days;
+    document.getElementById('hours').textContent = hours;
+    document.getElementById('minutes').textContent = minutes;
+    document.getElementById('secondsLine').textContent = seconds + ' seconds, and counting...';
+  }
+
+  update();
+  setInterval(update, 1000);
+</script>
+
+</body>
+</html>
